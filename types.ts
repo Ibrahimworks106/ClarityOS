@@ -167,14 +167,34 @@ export interface StudySet {
 
 // --- SMART NOTES TYPES ---
 
+// ADAPTIVE-NOTE: Represents a user's performance on a topic
+export interface TopicPerformance {
+  masteryScore: number; // 0.0 (weak) to 1.0 (mastered)
+  lastReviewed: string;
+}
+
+// ADAPTIVE-NOTE: A single block of content within a note
+// ⚠️ SECURITY: NoteBlock.content contains UNTRUSTED HTML that must be sanitized before rendering.
+// All rendering paths MUST use the sanitizeHtml helper from services/sanitizationService.ts
+// to prevent XSS attacks. Never use dangerouslySetInnerHTML or innerHTML directly with this field.
+export interface NoteBlock {
+  id: string;
+  topicId: string; // Connects this block to a concept
+  type: 'heading' | 'paragraph' | 'list' | 'ai-generated-example';
+  content: string; // ⚠️ UNTRUSTED HTML: MUST be sanitized with sanitizeHtml() before rendering to DOM
+  summary?: string; // Optional summary for mastered blocks
+  performance?: TopicPerformance; // Performance data injected at runtime
+}
+
 export interface SmartNote {
   id: string;
   title: string;
-  content: string; // HTML content for rich text
+  blocks: NoteBlock[]; // Notes are now composed of blocks
   tags: string[];
   lastEdited: string;
   isPinned: boolean;
   sourceItemId?: string; // If generated from a file
+  lastAdapted?: string; // To track when the system last modified it
 }
 
 // --- PINPOINT LEARNING TYPES ---

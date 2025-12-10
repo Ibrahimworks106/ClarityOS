@@ -1,0 +1,54 @@
+{
+  // Disable heavy IntelliSense
+  "editor.quickSuggestions": false,
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.parameterHints.enabled": false,
+  "editor.hover.enabled": false,
+
+  // Disable automatic TypeScript/JavaScript IntelliSense indexing
+  "javascript.suggest.enabled": false,
+  "typescript.suggest.enabled": false,
+  "typescript.tsserver.enableProjectDiagnostics": false,
+  "typescript.tsserver.maxTsServerMemory": 512,
+
+  // Reduce file watching and scanning
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.git/**": true
+  },
+
+  // Exclude large folders from search & indexing
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.git": true
+  },
+
+  // Disable built-in TypeScript validation (saves RAM)
+  "typescript.validate.enable": false,
+  "javascript.validate.enable": false,
+
+  // Limit terminal renderer (uses less memory)
+  "terminal.integrated.gpuAcceleration": "off",
+
+  // Disable minimap (RAM + GPU saver)
+  "editor.minimap.enabled": false,
+
+  // Disable breadcrumbs
+  "breadcrumbs.enabled": false,
+
+  // Disable code folding calculations
+  "editor.folding": false,
+
+  // Disable automatic format on type
+  "editor.formatOnType": false,
+  "editor.formatOnSave": false,
+
+  // Turn off semantic token highlighting (very heavy)
+  "editor.semanticHighlighting.enabled": false,
+
+  // Disable telemetry
+  "telemetry.telemetryLevel": "off"
+}
